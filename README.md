@@ -8,15 +8,15 @@
 | --- | --- | --- |
 | [llm-frontiers/](llm-frontiers/) | 通用 LLM 方法，优先关注 Agentic RL、tool calling、harness、XRPO、Data Synthesis 和 Agentic Evaluation | 看懂工具、任务环境、训练信号和评测协议 |
 | [protein-llm/](protein-llm/) | 传统蛋白质大模型，按具体任务组织 | 建立对输入模态、任务、数据来源、基线和指标的基本认识 |
-| [protein-llm-frontiers/](protein-llm-frontiers/) | 将 LLM 热点方法用于蛋白质任务的工作 | 本轮重点。理解通用方法如何适配蛋白任务，以及论文如何验证收益 |
+| [protein-llm-frontiers/](protein-llm-frontiers/) | 蛋白功能理解专题，含 agent、静态对照与邻域方法 | 本轮重点。理解通用方法如何适配蛋白任务，以及论文如何验证收益 |
 
 `ours/` 存放本组稿件，与外部论文阅读目录并列。
 
 ## 推荐阅读顺序
 
-这条路线先建立蛋白—语言模型的基本认识，再看问答数据与评测，最后进入工具型 agent、训练和环境构建。精读先按各篇 README 的路径读原文，略读先读讲解笔记，再按需打开指定图表。下面的页码均指本地 PDF 阅读器页码；优先按图表编号和小节标题定位。
+这条路线先建立蛋白—语言模型的基本认识，再看问答数据与评测，最后进入工具型 agent、训练和环境构建。专题论文均可先读各篇笔记，按需要打开原文。新的主题阅读顺序见 [蛋白质功能理解与 LLM 前沿](protein-llm-frontiers/README.md)。
 
-第一段是第 1–4 篇，理解序列怎样进入文本模型。第二段是第 5–9 篇，理解同一批注释怎样成为不同任务和监督信号。第三段是第 10–15 篇，看工具、执行框架与证据评测。第四段是第 16–19 篇，再看策略训练和环境合成。每段读到概念能和具体输入输出对应，就继续下一段；公式和实现细节可以在第二轮返回。
+第一段是第 1–4 篇，理解序列怎样进入文本模型。第二段是第 5–9 篇，理解同一批注释怎样成为不同任务和监督信号。第三段是第 10–15 篇，看工具、执行框架与证据评测。第四段是第 16–21 篇，再看策略训练和环境合成。每段读到概念能和具体输入输出对应，就继续下一段；公式和实现细节可以在第二轮返回。
 
 | 顺序 | 论文与笔记 | 方式 | 读这一篇的目的 |
 | --- | --- | --- | --- |
@@ -28,19 +28,21 @@
 | 6 | [InstructProtein](protein-llm/instruction-qa/2024-ACL-InstructProtein/README.md) | 略读 | 比较知识图谱引导的数据组织 |
 | 7 | [ProtLLM](protein-llm/sequence-text/2024-ACL-ProtLLM/README.md) | 略读 | 理解多蛋白上下文与蛋白—文本交错建模 |
 | 8 | [Pika / PQA](protein-llm/instruction-qa/2024-NeurIPS-Workshop-Pika/README.md) | 精读 | 理解同源划分、生化内容评测与开放式 QA |
-| 9 | [Protein as a Second Language for LLMs](protein-llm-frontiers/2025-Protein-as-a-Second-Language/README.md) | 略读 | 认识冻结模型加上下文示例的路线 |
-| 10 | [GO-Agent](protein-llm-frontiers/2026-PSB-GO-Agent/README.md) | 略读 | 先看工具证据怎样用于更新 GO 注释 |
-| 11 | [Interleaved Tool-Call Reasoning for Protein Function Understanding](protein-llm-frontiers/2026-PFUA/README.md) | 精读 | 观察推理、真实工具执行与证据整合 |
+| 9 | [Protein as a Second Language for LLMs](protein-llm-frontiers/B6_2025_arXiv_Protein-as-a-Second-Language/README.md) | 略读 | 认识冻结模型加上下文示例的路线 |
+| 10 | [GO-Agent](protein-llm-frontiers/A2_2026_PSB_GO-Agent/README.md) | 略读 | 先看工具证据怎样用于更新 GO 注释 |
+| 11 | [Interleaved Tool-Call Reasoning for Protein Function Understanding](protein-llm-frontiers/A1_2026_ACL_PFUA/README.md) | 精读 | 观察推理、真实工具执行与证据整合 |
 | 12 | [ScienceAgentBench](llm-frontiers/2024-ScienceAgentBench/README.md) | 精读 | 理解可执行科学任务的成功标准 |
-| 13 | [Protein-Set Annotation Benchmark](protein-llm-frontiers/2026-bioRxiv-Protein-Set-Annotation/README.md) | 略读 | 用具体案例理解注释过度解释与重复运行 |
-| 14 | [Speak to a Protein](protein-llm-frontiers/2026-JCIM-Speak-to-a-Protein/README.md) | 略读 | 认识 harness、三维交互与代码执行 |
-| 15 | [AutoProteinEngine](protein-llm-frontiers/2025-COLING-Industry-AutoProteinEngine/README.md) | 略读 | 补充了解自动建模与调参工作流 |
-| 16 | [ProtAgent](protein-llm-frontiers/2026-ProtAgent/README.md) | 精读 | 学习 SFT→RL、回报分配和受控实验 |
-| 17 | [ProtRLSearch](protein-llm-frontiers/2026-arXiv-ProtRLSearch/README.md) | 略读 | 对照多轮搜索、序列模态与过程奖励 |
-| 18 | [EnvScaler](llm-frontiers/2026-EnvScaler/README.md) | 精读 | 理解环境、任务、轨迹和验证器的生成 |
-| 19 | [XRPO](llm-frontiers/2025-XRPO/README.md) | 略读／第二轮选读 | 选读采样预算与探索方法，放到 RL 之后 |
+| 13 | [Protein-Set Annotation Benchmark](protein-llm-frontiers/A7_2026_bioRxiv_Protein-Set-Annotation-Benchmark/README.md) | 略读 | 用具体案例理解注释过度解释与重复运行 |
+| 14 | [Speak to a Protein](protein-llm-frontiers/C1_2026_JCIM_Speak-to-a-Protein/README.md) | 略读 | 认识 harness、三维交互与代码执行 |
+| 15 | [AutoProteinEngine](protein-llm-frontiers/C7_2025_COLING_AutoProteinEngine/README.md) | 略读 | 补充了解自动建模与调参工作流 |
+| 16 | [ProtAgent](protein-llm-frontiers/A4_2026_arXiv_ProtAgent/README.md) | 精读 | 学习 SFT→RL、回报分配和受控实验 |
+| 17 | [ORI](protein-llm-frontiers/C6_2026_Nature-Communications_ORI/README.md) | 精读 | 区分 agent PPO 与生成器的湿实验偏好更新，理解实验分母 |
+| 18 | [ProtoCycle](protein-llm-frontiers/C5_2026_ACL-Findings_ProtoCycle/README.md) | 精读 | 深入工具环境、反思、GRPO 奖励与设计评测 |
+| 19 | [ProtRLSearch](protein-llm-frontiers/A5_2026_arXiv_ProtRLSearch/README.md) | 略读 | 对照多轮搜索、序列模态与过程奖励 |
+| 20 | [EnvScaler](llm-frontiers/2026-EnvScaler/README.md) | 精读 | 理解环境、任务、轨迹和验证器的生成 |
+| 21 | [XRPO](llm-frontiers/2025-XRPO/README.md) | 略读／第二轮选读 | 选读采样预算与探索方法，放到 RL 之后 |
 
-精读支点共 6 篇。前两篇 ProtT3、Pika 帮助理解传统模型、数据与问答评测；PFUA、ScienceAgentBench、ProtAgent、EnvScaler 分别帮助理解工具证据、科学任务评测、交互训练和环境合成。它们承担不同问题，可以分几轮完成。
+精读支点共 8 篇。前两篇 ProtT3、Pika 帮助理解传统模型、数据与问答评测；PFUA、ScienceAgentBench、ProtAgent、EnvScaler 分别帮助理解工具证据、科学任务评测、交互训练和环境合成。新增 ORI、ProtoCycle 在 ProtAgent 后构成蛋白设计分支，分别关注湿实验反馈和工具规划训练；可以先从完整笔记了解论文，再按需要对照原文。它们承担不同问题，可以分几轮完成。
 
 ## 阅读时随手查的概念
 
@@ -68,10 +70,8 @@ Swiss-Prot 是 UniProtKB 中经过人工整理的部分，TrEMBL 主要包含自
 
 结构与工具增加了另一层证据。PDB 提供实验结构，AlphaFoldDB 提供预测结构，Pfam 提供结构域家族信息；同源搜索、拓扑预测等工具产生运行时观察。PFUA 与 GO-Agent 学会利用这些观察，ProtAgent 进一步用交互训练策略。EnvScaler 则提供通用环境合成参照。这些路线并行发展，阅读时把“来源、加工、任务、评分”四项连起来，就能追踪不同论文的联系。
 
-当前背景论文还没有完整覆盖导师要求的 2023–2025 年至少 10 篇；先用现有路线建立理解，后续再按缺少的任务与数据路线补齐。
+2025–2026 年专题增补见 [专题索引](protein-llm-frontiers/README.md)，其中按任务和研究方法列出了静态对照、工具型系统与评测。
 
 ## 每篇论文怎么存
 
-每篇论文只有一个主目录，新论文使用 `年份-会议或期刊-简称/`。已发表工作采用会议或期刊年份，首次公开时间可在笔记补记；预印本用 `arXiv` 或 `bioRxiv` 标注来源及首次公开年份。Workshop 和 Industry Track 在目录中明确标出。目录内用 `README.md` 放简短导读和论文链接，PDF 原件以完整论文标题命名。Windows 文件名不支持的冒号用全角冒号替代。同时涉及多个任务或主题时，在笔记加标签，其他索引链接到主目录。
-
-后续笔记延续本轮方式：略读篇讲清问题、任务、方法、核心贡献及数据评测，精读篇给出具体原文阅读路径。篇幅按理解需要安排，原文来源与版本信息放在笔记末尾。
+每篇论文对应一个主目录。专题论文使用 `编号_年份_发表来源_标题/`，编号和阅读路线见 [专题索引](protein-llm-frontiers/README.md)。基础蛋白与通用 LLM 目录沿用各自的命名方式。目录里的 PDF 使用完整论文标题，Windows 不支持的标点采用全角形式。每篇专题 README 写明输入输出、背景、贡献、方法、实验、局限和版本。精读与略读表示阅读优先级，逐篇笔记都以可独立理解为目标。
