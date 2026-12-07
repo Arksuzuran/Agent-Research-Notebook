@@ -50,8 +50,6 @@ Text T -> Pretrained Biomedical Language Model[FROZEN] (PubMedBERT) -> z_T
 为了维持PLM本身的能力，需要沿用ESM传统任务，**Unimodal Mask Prediction（MPM）**：
 L_MPM = ∑_{被mask住的位置}交叉熵损失(decode(z_S), S)
 
-
-
 ##### 模块 Fusion Module
 
 其作用主要是服务预训练：
@@ -72,7 +70,6 @@ Z_T = 1/2(SelfAttn(z_T) + CrossAttn(z_T, z_S))
 
 采用双向InfoNCE损失，理想情况下模型就能把具有相近功能语义的蛋白质与文本映射到兼容的向量空间：
 $$
-
 \mathcal L_{S\to T}
 =-\frac1M\sum_{i=1}^M
 \log\frac{\exp(z_i^S\cdot z_i^T/\tau)}

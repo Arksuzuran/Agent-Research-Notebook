@@ -1,3 +1,25 @@
+# Protein Agent
+
+1.RL 动态数据合成还有没有可能，做Agentic RL for Protein，对于这个细分类下的paper，考察一下实现方式，特别是缺点，本质上是不是在学调用工具的固定顺序，原因又是什么。而我们用一套固定的范式，就能能打败这个范式，或者使用可解释性的方式，优化AgenticRL
+
+2.对比ProtAgent和ProtRLSearch，还有没有没关注到的点，比如蛋白质模态的引入
+
+3.SKILL和Protein，RSI + Protein Agent
+
+4.专门用于Protein Agent的真正动态Environment，主要是数据合成。
+
+**General RL coding gaming working的environment合成数据搭建**，
+
+领域完成度上来说，coding > working & **gaming** > scientific，
+
+离基模最近的。
+
+
+
+
+
+
+
 # 从蛋白质表征到自主取证 · Protein-LLM 论文地图
 
 **整理日期 2026-12-03。** 主问题是给定一条蛋白质序列，预测或解释它的功能，输出可以是自由文本、GO、EC 或定位等结构化标签。三张榜分别回答三个问题，分别是模型怎样得到功能信息、哪些团队持续推进了这件事，以及训练和评测的答案从哪里来。
